@@ -51,7 +51,7 @@ function getInitialDb() {
       { id: 'rev-rate-id', topic_id: 'rate-limiter-id', due_date: todayStr, completed_at: null, user_id: 'guest-user-id', created_at: new Date(Date.now() - 86400000).toISOString() }
     ],
     mock_interviews: [
-      { id: 'mock-goog-id', company: 'Google', date: yesterdayStr, category: 'Algorithms', rating: 4, mistakes: 'Took too long to optimize space complexity from O(N) to O(1).', learnings: 'Always state the brute force first and look for array pointers to save space.', user_id: 'guest-user-id', created_at: new Date(Date.now() - 86400000).toISOString() }
+      { id: 'mock-goog-id', company: 'Google', interview_date: yesterdayStr, interview_type: 'dsa', rating: 4, mistakes: 'Took too long to optimize space complexity from O(N) to O(1).', learnings: 'Always state the brute force first and look for array pointers to save space.', user_id: 'guest-user-id', created_at: new Date(Date.now() - 86400000).toISOString() }
     ],
     activity_log: [
       { id: 'log-1', action: 'added_topic', entity_type: 'topic', entity_id: 'two-sum-id', metadata: { title: 'Two Sum' }, created_at: new Date(Date.now() - 172800000).toISOString(), user_id: 'guest-user-id' },

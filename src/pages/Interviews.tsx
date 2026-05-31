@@ -79,7 +79,8 @@ export default function Interviews() {
     });
   }, [interviews, searchQuery]);
 
-  const getTypeLabel = (type: string) => {
+  const getTypeLabel = (type: string | undefined | null) => {
+    if (!type) return 'DSA';
     switch (type) {
       case 'dsa': return 'DSA';
       case 'backend': return 'Backend';
