@@ -2,15 +2,33 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { signUp, getOAuthUrl } from '../../lib/auth';
 import { AuthLayout } from '../../layouts/AuthLayout';
+import { useAuth } from '../../lib/auth-context';
+import { initializeGuestDb } from '../../lib/insforge';
 
 export default function SignUp() {
   const navigate = useNavigate();
+  const { refreshViewer } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
+
+  const handleContinueAsGuest = async () => {
+    setIsLoading(true);
+    setError('');
+    try {
+      window.sessionStorage.setItem('insforge_is_guest', 'true');
+      initializeGuestDb();
+      await refreshViewer();
+      navigate('/dashboard');
+    } catch {
+      setError('Failed to initiate guest session.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleOAuthSignIn = async (provider: string) => {
     setIsLoading(true);
@@ -196,6 +214,16 @@ export default function SignUp() {
               GitHub
             </button>
           </div>
+
+          {/* Guest Session Button */}
+          <button
+            type="button"
+            onClick={handleContinueAsGuest}
+            disabled={isLoading}
+            className="h-12 w-full mt-4 border border-dashed border-accent hover:border-solid hover:bg-accent/5 text-accent font-sans text-xs tracking-widest uppercase font-bold transition-all duration-150 rounded-[2px] cursor-pointer"
+          >
+            Continue as Guest
+          </button>
         </form>
       )}
     </AuthLayout>
