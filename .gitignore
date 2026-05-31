@@ -49,3 +49,7 @@ skills-lock.json
 # Local scratch, gemini, and build files
 .gemini/
 scratch/
+
+# Ignore all markdown files except README.md
+*.md
+!README.md
